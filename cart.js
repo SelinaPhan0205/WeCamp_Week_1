@@ -9,6 +9,7 @@ let cart = [
 ]
 
 let total = 0;
+let subtotal = 0;
 
 for (let i = 0; i < cart.length; i++) {
     let item = cart[i];
@@ -28,4 +29,24 @@ for (let i = 0; i < cart.length; i++) {
         console.log("Invalid item quantity");
         continue;
     }
+
+    subtotal += item.price * item.quantity;
 }
+
+// Discount Calculation
+let discount = 0;
+if (isMember === true) {
+    discount = 0.2;
+}
+
+// Total Calculation
+let discountAmount = subtotal * discount;
+let afterDiscount = subtotal - discountAmount;
+let taxAmount = afterDiscount * TAX;
+total = afterDiscount + taxAmount;
+
+// Output
+console.log("Subtotal: $" + subtotal.toFixed(2));
+console.log("Discount: -$" + discountAmount.toFixed(2));
+console.log("Tax: +$" + taxAmount.toFixed(2));
+console.log("Total: $" + total.toFixed(2));
