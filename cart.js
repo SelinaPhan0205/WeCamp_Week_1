@@ -16,17 +16,17 @@ for (let i = 0; i < cart.length; i++) {
 
     // Validation
     if (typeof item.name !== "string" || item.name === "") {
-        cosole.log("Invalid item name");
+        console.log("Invalid item name");
         continue;
     }
 
-    if (typeof item.price !== "number" || item.price < 0 || isNaN(item.price)) {
-        console.log("Invalid item price");
+    if (typeof item.price !== "number" || item.price <= 0 || isNaN(item.price)) {
+        console.log("Invalid item price: " + item.name);
         continue;
     }
 
-    if (typeof item.quantity !== "number" || isNaN(item.quantity) || item.quantity < 0) {
-        console.log("Invalid item quantity");
+    if (typeof item.quantity !== "number" || isNaN(item.quantity) || item.quantity <= 0 || !Number.isInteger(item.quantity)) {
+        console.log("Invalid item quantity: " + item.name);
         continue;
     }
 
