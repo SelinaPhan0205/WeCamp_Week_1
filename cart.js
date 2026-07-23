@@ -8,6 +8,26 @@ let cart = [
     {name : "Hat", price: 15.00, quantity: 3}
 ]
 
+// Test 3: Empty Cart
+// cart = [];
+
+// Test 4: Price is not a number
+// cart = [
+//     {name: "Shirt", price: "abc", quantity: 2},
+//     {name: "Pants", price: 35.00, quantity: 1}
+// ];
+
+// Test 5: Empty Item Name
+// cart = [
+//     {name: "",    price: 20.00, quantity: 1},
+//     {name: "Hat", price: 15.00, quantity: 2}
+// ];
+
+//Test 6: Floating point precision
+// cart = [
+//     {name: "Coffee", price: 19.99, quantity: 3}
+// ];
+
 let total = 0;
 let subtotal = 0;
 
@@ -34,6 +54,11 @@ for (let i = 0; i < cart.length; i++) {
 }
 
 // Discount Calculation
+
+//Test 1: isMember = false
+// isMember = false;
+
+//Test 2: isMember = true
 let discount = 0;
 if (isMember === true) {
     discount = 0.2;
